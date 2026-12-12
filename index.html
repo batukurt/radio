@@ -1409,12 +1409,12 @@
         c.code.toLowerCase().includes(term)
       );
 
-      apiStatus.textContent = `${filtered.length} / 38 OECD Countries`;
+      apiStatus.textContent = `${filtered.length} / Countries`;
 
       if (filtered.length === 0) {
         mainViewport.innerHTML = `
           <div class="empty-state">
-            <div>No OECD country matches "${filterText}".</div>
+            <div>No country matches "${filterText}".</div>
             <button class="action-btn btn-accent" style="max-width:240px; flex:none;" id="globalSearchTriggerBtn">
               🔍 Search "${filterText}" across all Radio Browser stations
             </button>
