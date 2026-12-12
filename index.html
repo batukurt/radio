@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#000000">
-  <title>AFL Radyo — Non-Commercial Radio</title>
+  <title>AFL Radyo</title>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
   <style>
     :root {
@@ -996,6 +996,111 @@
 
     const ALLOWED_COUNTRY_CODES = new Set(ALLOWED_COUNTRIES.map(c => c.code));
 
+    // Must-have flagship public stations per country (queried directly + verified HTTPS fallback)
+    const FEATURED_STATIONS_BY_COUNTRY = {
+      US: [
+        {
+          queryName: 'WNYC',
+          fallback: {
+            stationuuid: 'featured-us-wnyc-939',
+            name: 'WNYC 93.9 FM',
+            streamUrl: 'https://fm939.wnyc.org/wnycfm-web',
+            favicon: '',
+            countrycode: 'US',
+            codec: 'AAC',
+            bitrate: 128,
+            tags: 'public radio,news,talk,npr'
+          }
+        }
+      ],
+      GB: [
+        {
+          queryName: 'BBC Radio 4',
+          fallback: {
+            stationuuid: 'featured-gb-bbc-radio-4',
+            name: 'BBC Radio 4',
+            streamUrl: 'https://as-hls-ww-live.akamaized.net/pool_55057080/live/ww/bbc_radio_fourfm/bbc_radio_fourfm.isml/bbc_radio_fourfm-audio%3d96000.norewind.m3u8',
+            favicon: '',
+            countrycode: 'GB',
+            codec: 'AAC',
+            bitrate: 96,
+            tags: 'public radio,news,drama,culture,bbc'
+          }
+        }
+      ],
+      LU: [
+        {
+          queryName: '100,7',
+          fallback: {
+            stationuuid: 'featured-lu-radio-1007',
+            name: 'Radio 100,7',
+            streamUrl: 'https://100komma7.cast.addradio.de/100komma7/live/mp3/128/stream.mp3',
+            favicon: '',
+            countrycode: 'LU',
+            codec: 'MP3',
+            bitrate: 128,
+            tags: 'public radio,culture,news,luxembourgish'
+          }
+        },
+        {
+          queryName: 'Opus 100,7',
+          fallback: {
+            stationuuid: 'featured-lu-opus-1007',
+            name: 'Opus 100,7',
+            streamUrl: 'https://100komma7.cast.addradio.de/100komma7/opus/mp3/128/stream.mp3',
+            favicon: '',
+            countrycode: 'LU',
+            codec: 'MP3',
+            bitrate: 128,
+            tags: 'public radio,classical,culture'
+          }
+        }
+      ],
+      TR: [
+        {
+          queryName: 'TRT Radyo 3',
+          fallback: {
+            stationuuid: 'featured-tr-trt-radyo-3',
+            name: 'TRT Radyo 3',
+            streamUrl: 'https://rd-trtradyo3.medya.trt.com.tr/master.m3u8',
+            favicon: '',
+            countrycode: 'TR',
+            codec: 'AAC',
+            bitrate: 128,
+            tags: 'public radio,classical,jazz,world music'
+          }
+        }
+      ],
+      FR: [
+        {
+          queryName: 'France Culture',
+          fallback: {
+            stationuuid: 'featured-fr-france-culture',
+            name: 'France Culture',
+            streamUrl: 'https://icecast.radiofrance.fr/franceculture-hifi.aac',
+            favicon: '',
+            countrycode: 'FR',
+            codec: 'AAC',
+            bitrate: 192,
+            tags: 'public radio,culture,news,radio france'
+          }
+        },
+        {
+          queryName: 'France Musique',
+          fallback: {
+            stationuuid: 'featured-fr-france-musique',
+            name: 'France Musique',
+            streamUrl: 'https://icecast.radiofrance.fr/francemusique-hifi.aac',
+            favicon: '',
+            countrycode: 'FR',
+            codec: 'AAC',
+            bitrate: 192,
+            tags: 'public radio,classical,jazz,radio france'
+          }
+        }
+      ]
+    };
+
     const RADIO_BROWSER_MIRRORS = [
       'https://de1.api.radio-browser.info',
       'https://at1.api.radio-browser.info',
@@ -1015,17 +1120,40 @@
       'rai ', 'rai radio', 'rtbf', 'vrt', 'klara', 'canvas', 'musiq3',
       'srf', 'rts ', 'rsi ', 'rtr ', 'swiss classic', 'swiss jazz', 'swiss pop',
       'rtp', 'antena 1', 'antena 2', 'antena 3', 'rne', 'radio nacional', 'radio clásica',
-      'radio 100,7', '100,7', 'ara', 'trt', 'pbs', 'pacifica', 'kexp', 'kcrw', 'wnyc', 'wbez', 'kqed'
+      'radio 100,7', '100,7', 'opus 100', 'ara', 'trt', 'pbs', 'pacifica',
+      'wnyc', 'kexp', 'kcrw', 'wbez', 'kqed'
     ];
 
     const COMMERCIAL_EXCLUSION_KEYWORDS = [
       'commercial', 'top 40', 'top40', 'hit music', 'hits', 'nrj', 'nostalgie',
       'fun radio', 'skyrock', 'rtl2', 'virgin radio', 'europe 1', 'rmc', 'cherie fm',
       'antenne bayern', 'ffh', 'bigfm', 'energy', 'kiss fm', 'capital fm', 'heart ',
-      'classic fm', 'smooth radio', 'lbc', 'talksport', 'iheart', 'audacy', 'cumulus',
+      'classic fm', 'smooth radio', 'lbc', 'iheart', 'audacy', 'cumulus',
       'power fm', 'power turk', 'powertürk', 'kral', 'metro fm', 'joy fm', 'joyturk',
       'super fm', 'süper fm', 'best fm', 'show radyo', 'alem fm', 'radyo fenomen',
       'number one', 'number1', 'pal fm', 'virgin radyo', 'radyo d', 'cnn türk', 'habertürk'
+    ];
+
+    // Global exclusions: Sports & Arabic stations across all countries
+    const SPORTS_AND_ARABIC_EXCLUSIONS = [
+      // Sports
+      'sport', 'sports', 'spor', 'esport', 'football', 'futbol', 'soccer',
+      'basketball', 'basketbol', 'baseball', 'hockey', 'cricket', 'rugby',
+      'tennis', 'golf', 'motorsport', 'formula 1', 'f1 ', 'nascar',
+      'talksport', 'bbc radio 5', '5 live', '5live', 'radio 5', 'r5l',
+      'espn', 'fox sports', 'cbs sports', 'nbc sports', 'sky sports',
+      'bein', 'eurosport', 'trt spor', 'ntv spor', 'a spor', 'aspor',
+      'radyo spor', 'lig radyo', 'marca', 'onda cero deporte', 'rmc sport',
+      'infosport', 'sportschau', 'sport1',
+      // Arabic
+      'arabic', 'arab', 'arabi', 'arabia', 'arabian', 'arap', 'arapça', 'arapca',
+      'trt arabi', 'trt el-arabiya', 'el arabiya', 'al arabiya', 'al jazeera', 'aljazeera',
+      'monte carlo doualiya', 'mcd ', 'beur fm', 'radio orient', 'france maghreb',
+      'maghreb', 'orient', 'algerie', 'algérie', 'maroc', 'tunisie', 'tunis',
+      'egypt', 'misr', 'lebanon', 'liban', 'syria', 'iraq', 'palestine', 'qatar',
+      'saudi', 'dubai', 'emirates', 'khaleeji', 'tarab', 'nawa', 'sawa', 'radio sawa',
+      'bbc arabic', 'france 24 arabic', 'dw arabic', 'arabesk',
+      // Arabic script Unicode range detector handled separately below
     ];
 
     // Türkiye-specific exclusions (Kurdish & Islamic/religious broadcasts)
@@ -1047,34 +1175,51 @@
       'tgrt', 'rıhle', 'rihle', 'furkan', 'tevhid', 'ehli sünnet', 'nakşi', 'menzil'
     ];
 
+    const ARABIC_SCRIPT_REGEX = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
+
     function isNonCommercialStation(st) {
       const name = (st.name || '').toLowerCase();
       const tags = (st.tags || '').toLowerCase();
       const url = (st.streamUrl || st.url_resolved || st.url || '').toLowerCase();
       const combined = `${name} ${tags} ${url}`;
 
-      // Block known commercial stations/tags
       for (const bad of COMMERCIAL_EXCLUSION_KEYWORDS) {
         if (combined.includes(bad)) return false;
       }
 
-      // Require non-commercial / public / community / university signal
       return NON_COMMERCIAL_KEYWORDS.some(good => combined.includes(good));
     }
 
-    function isAllowedInCountry(st) {
+    function isStationPermitted(st) {
       const code = (st.countrycode || '').toUpperCase();
       if (!ALLOWED_COUNTRY_CODES.has(code)) return false;
 
+      const rawName = st.name || '';
+      const rawTags = st.tags || '';
+      const lang = (st.language || '').toLowerCase();
+
+      // Block Arabic script in title or tags
+      if (ARABIC_SCRIPT_REGEX.test(rawName) || ARABIC_SCRIPT_REGEX.test(rawTags)) {
+        return false;
+      }
+
+      const name = rawName.toLocaleLowerCase('tr-TR');
+      const tags = rawTags.toLocaleLowerCase('tr-TR');
+      const url = (st.streamUrl || st.url_resolved || st.url || '').toLowerCase();
+      const combined = `${name} ${tags} ${lang} ${url}`;
+
+      // Block all sports and Arabic channels globally
+      for (const term of SPORTS_AND_ARABIC_EXCLUSIONS) {
+        if (combined.includes(term)) return false;
+      }
+
+      // Türkiye-specific exclusions
       if (code === 'TR') {
-        const name = (st.name || '').toLocaleLowerCase('tr-TR');
-        const tags = (st.tags || '').toLocaleLowerCase('tr-TR');
-        const url = (st.streamUrl || st.url_resolved || st.url || '').toLowerCase();
-        const combined = `${name} ${tags} ${url}`;
         for (const term of TR_EXCLUDED_KEYWORDS) {
           if (combined.includes(term)) return false;
         }
       }
+
       return true;
     }
 
@@ -1217,7 +1362,7 @@
         if (!Array.isArray(parsed)) return [];
         return parsed
           .map(expandStation)
-          .filter(s => s.stationuuid && s.streamUrl.startsWith('https://') && isAllowedInCountry(s));
+          .filter(s => s.stationuuid && s.streamUrl.startsWith('https://') && isStationPermitted(s));
       } catch (err) {
         console.warn('Cookie read error:', err);
         return [];
@@ -1344,7 +1489,7 @@
 
       const validStations = rawArray
         .map(expandStation)
-        .filter(s => s.stationuuid && s.name && s.streamUrl.startsWith('https://') && isAllowedInCountry(s));
+        .filter(s => s.stationuuid && s.name && s.streamUrl.startsWith('https://') && isStationPermitted(s));
 
       if (validStations.length === 0) {
         throw new Error('No valid HTTPS stations found in backup');
@@ -1393,9 +1538,9 @@
     }
 
     /* =========================================================
-       RADIO BROWSER API CLIENT (Non-Commercial Filter Applied)
+       RADIO BROWSER API CLIENT (Non-Commercial + No Sports/Arabic)
        ========================================================= */
-    async function fetchFromRadioBrowser(path) {
+    async function fetchRawRadioBrowser(path) {
       for (let attempt = 0; attempt < RADIO_BROWSER_MIRRORS.length; attempt++) {
         const baseUrl = RADIO_BROWSER_MIRRORS[(activeMirrorIndex + attempt) % RADIO_BROWSER_MIRRORS.length];
         try {
@@ -1408,27 +1553,35 @@
           clearTimeout(timeoutId);
           if (!res.ok) continue;
           activeMirrorIndex = (activeMirrorIndex + attempt) % RADIO_BROWSER_MIRRORS.length;
-          const data = await res.json();
-
-          const seenNames = new Set();
-          return data.filter(st => {
-            const url = (st.url_resolved || st.url || '').trim();
-            if (!url.startsWith('https://')) return false;
-            st.streamUrl = url;
-
-            if (!isAllowedInCountry(st)) return false;
-            if (!isNonCommercialStation(st)) return false;
-
-            const normName = (st.name || '').trim().toLowerCase();
-            if (!normName || seenNames.has(normName)) return false;
-            seenNames.add(normName);
-            return true;
-          });
+          return await res.json();
         } catch (err) {
           console.warn(`Mirror ${baseUrl} failed:`, err);
         }
       }
       throw new Error('All Radio Browser mirrors unreachable');
+    }
+
+    function filterAndDeduplicateStations(rawList, seenNames = new Set()) {
+      const output = [];
+      for (const st of rawList) {
+        const url = (st.url_resolved || st.url || st.streamUrl || '').trim();
+        if (!url.startsWith('https://')) continue;
+        st.streamUrl = url;
+
+        if (!isStationPermitted(st)) continue;
+        if (!isNonCommercialStation(st)) continue;
+
+        const normName = (st.name || '').trim().toLowerCase();
+        if (!normName || seenNames.has(normName)) continue;
+        seenNames.add(normName);
+        output.push(st);
+      }
+      return output;
+    }
+
+    async function fetchFromRadioBrowser(path) {
+      const data = await fetchRawRadioBrowser(path);
+      return filterAndDeduplicateStations(data);
     }
 
     /* =========================================================
@@ -1523,8 +1676,37 @@
       apiStatus.textContent = `Loading ${countryObj.code}...`;
 
       try {
-        const query = `/json/stations/search?countrycode=${encodeURIComponent(countryObj.code)}&hidebroken=true&order=votes&reverse=true&limit=250`;
-        stations = await fetchFromRadioBrowser(query);
+        const featuredSpecs = FEATURED_STATIONS_BY_COUNTRY[countryObj.code] || [];
+        const featuredRequests = featuredSpecs.map(spec =>
+          fetchRawRadioBrowser(`/json/stations/search?countrycode=${encodeURIComponent(countryObj.code)}&name=${encodeURIComponent(spec.queryName)}&hidebroken=true&order=votes&reverse=true&limit=10`)
+            .catch(() => [])
+        );
+
+        const mainRequest = fetchRawRadioBrowser(`/json/stations/search?countrycode=${encodeURIComponent(countryObj.code)}&hidebroken=true&order=votes&reverse=true&limit=250`);
+
+        const [mainRaw, ...featuredRawGroups] = await Promise.all([mainRequest, ...featuredRequests]);
+
+        const seenNames = new Set();
+        const combinedList = [];
+
+        // 1. Place requested flagship stations first (API match or verified fallback)
+        featuredSpecs.forEach((spec, idx) => {
+          const apiMatches = filterAndDeduplicateStations(featuredRawGroups[idx] || [], seenNames);
+          if (apiMatches.length > 0) {
+            combinedList.push(apiMatches[0]);
+          } else if (spec.fallback) {
+            const normFallback = spec.fallback.name.trim().toLowerCase();
+            if (!seenNames.has(normFallback)) {
+              seenNames.add(normFallback);
+              combinedList.push({ ...spec.fallback });
+            }
+          }
+        });
+
+        // 2. Append remaining non-commercial stations for that country
+        const remaining = filterAndDeduplicateStations(mainRaw, seenNames);
+        stations = [...combinedList, ...remaining];
+
         apiStatus.textContent = `${stations.length} Non-Commercial (${countryObj.code})`;
         renderStationsView();
       } catch (err) {
@@ -1672,7 +1854,9 @@
         el.classList.toggle('active', el.getAttribute('data-uuid') === st.stationuuid);
       });
 
-      fetch(`${RADIO_BROWSER_MIRRORS[activeMirrorIndex]}/json/url/${st.stationuuid}`).catch(() => {});
+      if (!String(st.stationuuid).startsWith('featured-')) {
+        fetch(`${RADIO_BROWSER_MIRRORS[activeMirrorIndex]}/json/url/${st.stationuuid}`).catch(() => {});
+      }
 
       const streamUrl = st.streamUrl || st.url_resolved || st.url;
       const isHls = streamUrl.includes('.m3u8') || (st.hls === 1);
