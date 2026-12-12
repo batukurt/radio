@@ -11,16 +11,20 @@
   <style>
     :root {
       --bg-base: #000000;
-      --bg-surface: #0a0c12;
+      --bg-surface: #090b10;
       --bg-card: #12151f;
       --bg-card-hover: #1a2030;
-      --accent: #2563eb;
-      --accent-glow: rgba(37, 99, 235, 0.45);
+      --blue: #2563eb;
+      --blue-bg: rgba(37, 99, 235, 0.16);
+      --blue-border: rgba(59, 130, 246, 0.55);
+      --green: #16a34a;
+      --green-bg: rgba(22, 163, 74, 0.14);
+      --green-border: rgba(34, 197, 94, 0.45);
       --gold: #f59e0b;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --border: #1e2333;
-      --btn-h: 42px;
+      --btn-h: 40px;
     }
 
     * {
@@ -54,7 +58,7 @@
     }
 
     /* =========================================================
-       TOP UNIFIED CONTROL BAR
+       TOP CONTROL BAR
        ========================================================= */
     .unified-top-bar {
       display: flex;
@@ -67,31 +71,31 @@
       z-index: 30;
     }
 
-    .brand-signal {
+    .np-info {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-shrink: 0;
       min-width: 0;
+      flex-shrink: 0;
     }
 
     .live-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       background: #22c55e;
       border-radius: 50%;
-      box-shadow: 0 0 10px #22c55e;
+      box-shadow: 0 0 8px #22c55e;
       animation: pulse 1.8s infinite;
       flex-shrink: 0;
     }
 
     .live-dot.buffering {
       background: #f59e0b;
-      box-shadow: 0 0 10px #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
     }
 
     .live-dot.paused {
-      background: #64748b;
+      background: #475569;
       box-shadow: none;
       animation: none;
     }
@@ -101,16 +105,9 @@
       50% { opacity: 0.35; transform: scale(0.85); }
     }
 
-    .np-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
     .np-logo {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       object-fit: contain;
       background: #fff;
       border-radius: 8px;
@@ -123,7 +120,7 @@
     }
 
     .np-title {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -145,7 +142,7 @@
       background: rgba(37, 99, 235, 0.25);
       border: 1px solid rgba(37, 99, 235, 0.7);
       color: #93c5fd;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 700;
       padding: 1px 5px;
       border-radius: 4px;
@@ -187,7 +184,7 @@
 
     .action-btn:hover {
       background: var(--bg-card-hover);
-      border-color: var(--accent);
+      border-color: var(--blue);
     }
 
     .action-btn:active {
@@ -206,18 +203,6 @@
       color: #fde68a;
     }
 
-    kbd {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #cbd5e1;
-      padding: 2px 4px;
-      border-radius: 4px;
-      font-family: inherit;
-      font-size: 0.60rem;
-      font-weight: 600;
-      pointer-events: none;
-    }
-
     .vol-group {
       display: inline-flex;
       align-items: center;
@@ -227,23 +212,23 @@
       border-radius: 8px;
       border: 1px solid var(--border);
       height: var(--btn-h);
-      flex: 1.35 1 0%;
+      flex: 1.3 1 0%;
       min-width: 0;
     }
 
     .vol-btn {
       flex: 1 1 0% !important;
-      height: 32px !important;
+      height: 30px !important;
       padding: 0 4px !important;
       font-size: 0.75rem !important;
     }
 
     .vol-indicator {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       color: #cbd5e1;
       padding: 0 4px;
-      min-width: 48px;
+      min-width: 44px;
       text-align: center;
       cursor: pointer;
     }
@@ -253,7 +238,7 @@
     }
 
     /* =========================================================
-       NAVIGATION & SEARCH FILTER BAR
+       CLEAN NAVIGATION & SEARCH BAR
        ========================================================= */
     .filter-bar {
       display: flex;
@@ -264,7 +249,6 @@
       background: #05070a;
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
-      flex-wrap: wrap;
     }
 
     .nav-pills {
@@ -273,7 +257,7 @@
       gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
-      flex: 1 1 auto;
+      flex-shrink: 0;
     }
 
     .nav-pills::-webkit-scrollbar {
@@ -288,10 +272,11 @@
       padding: 0 12px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 0.78rem;
+      font-size: 0.85rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       white-space: nowrap;
       transition: all 0.15s ease;
@@ -304,7 +289,7 @@
 
     .pill-btn.active {
       background: rgba(37, 99, 235, 0.32);
-      border-color: var(--accent);
+      border-color: var(--blue);
       color: #ffffff;
     }
 
@@ -324,9 +309,9 @@
     .search-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex: 0 1 280px;
-      min-width: 180px;
+      flex: 1 1 auto;
+      max-width: 340px;
+      min-width: 120px;
     }
 
     .search-input {
@@ -337,75 +322,16 @@
       border: 1px solid var(--border);
       background: #0d1017;
       color: var(--text);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       outline: none;
     }
 
     .search-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px var(--accent-glow);
+      border-color: var(--blue);
     }
 
     /* =========================================================
-       NOW PLAYING VISUALIZER STRIP
-       ========================================================= */
-    .visualizer-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 14px;
-      background: #05070b;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      flex-shrink: 0;
-      gap: 12px;
-    }
-
-    .eq-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 14px;
-      width: 18px;
-      flex-shrink: 0;
-    }
-
-    .eq-bars span {
-      display: block;
-      width: 3px;
-      height: 4px;
-      background: var(--accent);
-      border-radius: 1px;
-      transition: height 0.15s ease;
-    }
-
-    .eq-bars.playing span:nth-child(1) { animation: eq1 0.6s infinite alternate; }
-    .eq-bars.playing span:nth-child(2) { animation: eq2 0.45s infinite alternate; }
-    .eq-bars.playing span:nth-child(3) { animation: eq3 0.7s infinite alternate; }
-    .eq-bars.playing span:nth-child(4) { animation: eq4 0.5s infinite alternate; }
-
-    @keyframes eq1 { 0% { height: 4px; } 100% { height: 14px; } }
-    @keyframes eq2 { 0% { height: 12px; } 100% { height: 3px; } }
-    @keyframes eq3 { 0% { height: 5px; } 100% { height: 13px; } }
-    @keyframes eq4 { 0% { height: 10px; } 100% { height: 4px; } }
-
-    .now-playing-details {
-      flex: 1;
-      min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .api-status {
-      font-size: 0.68rem;
-      color: #64748b;
-      flex-shrink: 0;
-    }
-
-    /* =========================================================
-       MAIN VIEWPORT CONTAINER (COUNTRY FLAGS & STATIONS)
+       MAIN VIEWPORT CONTAINER
        ========================================================= */
     .main-viewport {
       flex: 1 1 0%;
@@ -416,31 +342,9 @@
       padding: 12px;
     }
 
-    .oecd-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding: 0 2px;
-    }
-
-    .oecd-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: 0.01em;
-    }
-
-    .oecd-subtitle {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .oecd-grid {
+    .flags-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
       gap: 10px;
     }
 
@@ -450,7 +354,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 14px 10px;
+      padding: 14px 8px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -461,7 +365,7 @@
 
     .country-card:hover {
       background: var(--bg-card-hover);
-      border-color: var(--accent);
+      border-color: var(--blue);
       transform: translateY(-2px);
     }
 
@@ -471,17 +375,15 @@
 
     .country-card.selected {
       background: rgba(37, 99, 235, 0.24);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
+      border-color: var(--blue);
     }
 
     .flag-frame {
-      width: 64px;
-      height: 44px;
+      width: 60px;
+      height: 42px;
       border-radius: 6px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -497,31 +399,26 @@
     }
 
     .flag-emoji-fallback {
-      font-size: 1.8rem;
+      font-size: 1.7rem;
       line-height: 1;
     }
 
     .country-name {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text);
       line-height: 1.2;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    .country-code-tag {
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.06);
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    /* STATION GRID */
+    /* STATION GRID — BLUE (COMMERCIAL-FREE) & GREEN (COMMERCIAL) */
     .station-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      grid-auto-rows: 58px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-auto-rows: 56px;
       gap: 8px;
     }
 
@@ -530,18 +427,25 @@
       align-items: center;
       gap: 10px;
       padding: 0 10px;
-      height: 58px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      height: 56px;
       border-radius: 10px;
       cursor: pointer;
-      transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+      transition: filter 0.12s ease, transform 0.08s ease;
       overflow: hidden;
     }
 
+    .station-card.is-noncomm {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+    }
+
+    .station-card.is-comm {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+    }
+
     .station-card:hover {
-      background: var(--bg-card-hover);
-      border-color: rgba(37, 99, 235, 0.5);
+      filter: brightness(1.18);
     }
 
     .station-card:active {
@@ -549,14 +453,13 @@
     }
 
     .station-card.active {
-      background: rgba(37, 99, 235, 0.24);
-      border-color: var(--accent);
-      box-shadow: inset 4px 0 0 var(--accent);
+      box-shadow: inset 4px 0 0 #ffffff;
+      filter: brightness(1.25);
     }
 
     .st-logo-wrap {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 6px;
       background: #ffffff;
       display: flex;
@@ -578,7 +481,7 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .st-name {
@@ -592,40 +495,29 @@
 
     .st-sub {
       font-size: 0.68rem;
-      color: var(--text-muted);
+      color: #cbd5e1;
+      opacity: 0.8;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .st-badge {
-      font-size: 0.60rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #94a3b8;
-      flex-shrink: 0;
     }
 
     .card-fav-btn {
       width: 34px;
       height: 34px;
       border-radius: 8px;
-      border: 1px solid transparent;
+      border: none;
       background: transparent;
-      color: #64748b;
+      color: rgba(255, 255, 255, 0.55);
       font-size: 1.05rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: color 0.15s, background 0.15s;
     }
 
     .card-fav-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
       color: var(--gold);
     }
 
@@ -639,7 +531,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 44px 20px;
+      padding: 48px 20px;
       color: var(--text-muted);
       text-align: center;
       gap: 12px;
@@ -667,17 +559,16 @@
 
     .modal-box {
       width: 100%;
-      max-width: 520px;
+      max-width: 480px;
       max-height: 90dvh;
       overflow-y: auto;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      gap: 12px;
     }
 
     .modal-header {
@@ -689,7 +580,7 @@
     }
 
     .modal-title {
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 800;
     }
 
@@ -711,18 +602,12 @@
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .modal-section h4 {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: #e2e8f0;
-    }
-
-    .modal-section p {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      line-height: 1.4;
     }
 
     .modal-row {
@@ -733,7 +618,7 @@
 
     .modal-textarea {
       width: 100%;
-      min-height: 84px;
+      min-height: 76px;
       background: #07090e;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -748,26 +633,25 @@
 
     .modal-textarea:focus {
       outline: none;
-      border-color: var(--accent);
+      border-color: var(--blue);
     }
 
     .toast-msg {
       position: fixed;
-      bottom: 22px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(15, 23, 42, 0.96);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       pointer-events: none;
       z-index: 120;
       opacity: 0;
       transition: opacity 0.2s ease;
-      text-align: center;
       max-width: 90vw;
     }
 
@@ -776,32 +660,27 @@
     }
 
     /* =========================================================
-       TABLET BREAKPOINT (641px - 1024px)
+       TABLET BREAKPOINT (<= 1024px)
        ========================================================= */
     @media (max-width: 1024px) {
       .unified-top-bar {
         flex-wrap: wrap;
       }
 
-      .brand-signal {
+      .np-info {
         width: 100%;
-        justify-content: space-between;
       }
 
       .np-title {
-        max-width: 65vw;
+        max-width: 75vw;
       }
 
       .top-controls {
         width: 100%;
       }
 
-      kbd {
-        display: none;
-      }
-
-      .oecd-grid {
-        grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      .flags-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
       }
     }
 
@@ -829,7 +708,7 @@
       }
 
       .action-btn {
-        font-size: 0.72rem;
+        font-size: 0.74rem;
         padding: 0 6px;
       }
 
@@ -839,7 +718,7 @@
       }
 
       .search-wrap {
-        flex: 1 1 100%;
+        max-width: none;
       }
 
       .search-input {
@@ -850,7 +729,7 @@
         padding: 8px;
       }
 
-      .oecd-grid {
+      .flags-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 8px;
       }
@@ -861,8 +740,8 @@
       }
 
       .flag-frame {
-        width: 52px;
-        height: 36px;
+        width: 50px;
+        height: 35px;
       }
 
       .country-name {
@@ -871,104 +750,87 @@
 
       .station-grid {
         grid-template-columns: 1fr;
-        grid-auto-rows: 54px;
+        grid-auto-rows: 52px;
         gap: 6px;
-      }
-
-      .st-badge {
-        display: none;
       }
     }
   </style>
 </head>
 <body>
   <div id="app">
-    <!-- Top Unified Control Bar -->
+    <!-- Top Control Bar -->
     <header class="unified-top-bar">
-      <div class="brand-signal">
-        <div class="np-info">
-          <div class="live-dot paused" id="liveDot" title="Stream Status"></div>
-          <img id="npLogo" class="np-logo" src="" alt="Station Logo">
-          <div class="np-text">
-            <div id="npTitle" class="np-title">AFL Radyo</div>
-            <div class="np-meta">
-              <span id="npCountry">Choose a country flag</span>
-              <span id="npCodecBadge" class="codec-badge">MP3</span>
-            </div>
+      <div class="np-info">
+        <div class="live-dot paused" id="liveDot"></div>
+        <img id="npLogo" class="np-logo" src="" alt="">
+        <div class="np-text">
+          <div id="npTitle" class="np-title">AFL Radyo</div>
+          <div class="np-meta">
+            <span id="npCountry"></span>
+            <span id="npCodecBadge" class="codec-badge"></span>
           </div>
         </div>
       </div>
 
       <div class="top-controls">
-        <button class="action-btn" id="prevBtn" title="Previous Station [◀]">◀ Prev <kbd>◀</kbd></button>
-        <button class="action-btn btn-accent" id="playPauseBtn" title="Play / Pause [Space]">⏯ Play <kbd>Space</kbd></button>
-        <button class="action-btn" id="nextBtn" title="Next Station [▶]">Next ▶ <kbd>▶</kbd></button>
+        <button class="action-btn" id="prevBtn" title="Previous">◀</button>
+        <button class="action-btn btn-accent" id="playPauseBtn" title="Play / Pause">⏯</button>
+        <button class="action-btn" id="nextBtn" title="Next">▶</button>
 
         <div class="vol-group">
-          <button class="action-btn vol-btn" id="volDownBtn" title="Volume Down [▼]">🔉</button>
-          <div class="vol-indicator" id="volDisplay" title="Mute/Unmute [M]"><span id="volPercent">100%</span> <kbd>M</kbd></div>
-          <button class="action-btn vol-btn" id="volUpBtn" title="Volume Up [▲]">🔊</button>
+          <button class="action-btn vol-btn" id="volDownBtn" title="Volume Down">🔉</button>
+          <div class="vol-indicator" id="volDisplay" title="Mute"><span id="volPercent">100%</span></div>
+          <button class="action-btn vol-btn" id="volUpBtn" title="Volume Up">🔊</button>
         </div>
 
-        <button class="action-btn" id="favToggleBtn" title="Save/Remove Current Favorite [B]">☆ Save</button>
-        <button class="action-btn" id="backupOpenBtn" title="Backup & Restore Favorites">💾 Backup</button>
+        <button class="action-btn" id="favToggleBtn" title="Save Favorite">☆</button>
+        <button class="action-btn" id="backupOpenBtn" title="Backup & Restore">💾</button>
       </div>
     </header>
 
-    <!-- View Navigation & Search Bar -->
+    <!-- Minimal Navigation & Search Bar -->
     <div class="filter-bar">
       <div class="nav-pills">
-        <button class="pill-btn active" id="navFlagsBtn" title="Countries [C]">🌐 Flags <kbd>C</kbd></button>
+        <button class="pill-btn active" id="navFlagsBtn" aria-label="Countries">🌐</button>
         <button class="pill-btn" id="navStationsBtn" style="display:none;"></button>
-        <button class="pill-btn" id="navFavsBtn" title="Saved Cookie Favorites [V]">★ My Favorites (<span id="favCountBadge">0</span>) <kbd>V</kbd></button>
+        <button class="pill-btn" id="navFavsBtn">★ <span id="favCountBadge">0</span></button>
       </div>
 
       <div class="search-wrap">
-        <input type="text" id="searchInput" class="search-input" placeholder="Filter countries or search non-commercial stations [K]..." autocomplete="off">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search" autocomplete="off">
       </div>
     </div>
 
-    <!-- Status & Equalizer Strip -->
-    <div class="visualizer-strip">
-      <div class="eq-bars" id="eqBars">
-        <span></span><span></span><span></span><span></span>
-      </div>
-      <div class="now-playing-details" id="nowPlayingDetails">Select a flag below to explore non-commercial live HTTPS radio stations</div>
-      <div class="api-status" id="apiStatus"></div>
-    </div>
-
-    <!-- Main Viewport (Country Flags View OR Stations List View) -->
+    <!-- Main Viewport -->
     <main class="main-viewport" id="mainViewport"></main>
 
     <!-- Backup & Restore Modal -->
-    <div class="modal-backdrop" id="backupModal" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <div class="modal-backdrop" id="backupModal" role="dialog" aria-modal="true">
       <div class="modal-box">
         <div class="modal-header">
-          <div class="modal-title" id="backupModalTitle">💾 Backup & Restore Favorites (Cookie Storage)</div>
-          <button class="close-modal-btn" id="backupCloseBtn" aria-label="Close">✕</button>
+          <div class="modal-title">💾 Backup & Restore (<span id="modalFavCount">0</span>)</div>
+          <button class="close-modal-btn" id="backupCloseBtn">✕</button>
         </div>
 
         <div class="modal-section">
-          <h4>1. Export / Backup Current Favorites (<span id="modalFavCount">0</span> stations)</h4>
-          <p>Your favorite stations are stored in browser cookies on this device. Download a JSON backup file or copy the transfer code below to move them to another phone, tablet, or computer.</p>
+          <h4>Export</h4>
           <div class="modal-row">
-            <button class="action-btn btn-accent" id="downloadJsonBtn">⬇ Download .JSON File</button>
-            <button class="action-btn" id="copyCodeBtn">📋 Copy Backup Code</button>
+            <button class="action-btn btn-accent" id="downloadJsonBtn">⬇ .JSON</button>
+            <button class="action-btn" id="copyCodeBtn">📋 Copy Code</button>
           </div>
-          <textarea id="exportCodeBox" class="modal-textarea" readonly placeholder="Backup code will appear here..."></textarea>
+          <textarea id="exportCodeBox" class="modal-textarea" readonly placeholder="Backup code"></textarea>
         </div>
 
         <div class="modal-section">
-          <h4>2. Restore on This Device</h4>
-          <p>Upload a previously saved <code>.json</code> backup file or paste a backup code below.</p>
+          <h4>Restore</h4>
           <div class="modal-row">
             <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
-            <button class="action-btn" id="uploadJsonBtn">📂 Upload .JSON File</button>
+            <button class="action-btn" id="uploadJsonBtn">📂 Upload .JSON</button>
           </div>
-          <textarea id="importCodeBox" class="modal-textarea" placeholder="Paste backup code or JSON array here..."></textarea>
+          <textarea id="importCodeBox" class="modal-textarea" placeholder="Paste code or JSON"></textarea>
           <div class="modal-row">
-            <button class="action-btn btn-accent" id="restoreMergeBtn">➕ Merge with Current</button>
-            <button class="action-btn btn-gold" id="restoreReplaceBtn">♻ Replace Current</button>
+            <button class="action-btn btn-accent" id="restoreMergeBtn">➕ Merge</button>
+            <button class="action-btn btn-gold" id="restoreReplaceBtn">♻ Replace</button>
           </div>
         </div>
       </div>
@@ -979,266 +841,66 @@
   </div>
 
   <script>
-    // Selected Countries (ISO 3166-1 alpha-2)
-    const ALLOWED_COUNTRIES = [
-      { code: 'BE', name: 'Belgium', emoji: '🇧🇪' },
-      { code: 'FR', name: 'France', emoji: '🇫🇷' },
-      { code: 'DE', name: 'Germany', emoji: '🇩🇪' },
-      { code: 'IT', name: 'Italy', emoji: '🇮🇹' },
-      { code: 'LU', name: 'Luxembourg', emoji: '🇱🇺' },
-      { code: 'PT', name: 'Portugal', emoji: '🇵🇹' },
-      { code: 'ES', name: 'Spain', emoji: '🇪🇸' },
-      { code: 'CH', name: 'Switzerland', emoji: '🇨🇭' },
-      { code: 'TR', name: 'Türkiye', emoji: '🇹🇷' },
-      { code: 'GB', name: 'United Kingdom', emoji: '🇬🇧' },
-      { code: 'US', name: 'United States', emoji: '🇺🇸' }
-    ];
-
-    const ALLOWED_COUNTRY_CODES = new Set(ALLOWED_COUNTRIES.map(c => c.code));
-
-    // Must-have flagship public stations per country (queried directly + verified HTTPS fallback)
-    const FEATURED_STATIONS_BY_COUNTRY = {
-      US: [
-        {
-          queryName: 'WNYC',
-          fallback: {
-            stationuuid: 'featured-us-wnyc-939',
-            name: 'WNYC 93.9 FM',
-            streamUrl: 'https://fm939.wnyc.org/wnycfm-web',
-            favicon: '',
-            countrycode: 'US',
-            codec: 'AAC',
-            bitrate: 128,
-            tags: 'public radio,news,talk,npr'
-          }
-        }
-      ],
-      GB: [
-        {
-          queryName: 'BBC Radio 4',
-          fallback: {
-            stationuuid: 'featured-gb-bbc-radio-4',
-            name: 'BBC Radio 4',
-            streamUrl: 'https://as-hls-ww-live.akamaized.net/pool_55057080/live/ww/bbc_radio_fourfm/bbc_radio_fourfm.isml/bbc_radio_fourfm-audio%3d96000.norewind.m3u8',
-            favicon: '',
-            countrycode: 'GB',
-            codec: 'AAC',
-            bitrate: 96,
-            tags: 'public radio,news,drama,culture,bbc'
-          }
-        }
-      ],
-      LU: [
-        {
-          queryName: '100,7',
-          fallback: {
-            stationuuid: 'featured-lu-radio-1007',
-            name: 'Radio 100,7',
-            streamUrl: 'https://100komma7.cast.addradio.de/100komma7/live/mp3/128/stream.mp3',
-            favicon: '',
-            countrycode: 'LU',
-            codec: 'MP3',
-            bitrate: 128,
-            tags: 'public radio,culture,news,luxembourgish'
-          }
-        },
-        {
-          queryName: 'Opus 100,7',
-          fallback: {
-            stationuuid: 'featured-lu-opus-1007',
-            name: 'Opus 100,7',
-            streamUrl: 'https://100komma7.cast.addradio.de/100komma7/opus/mp3/128/stream.mp3',
-            favicon: '',
-            countrycode: 'LU',
-            codec: 'MP3',
-            bitrate: 128,
-            tags: 'public radio,classical,culture'
-          }
-        }
-      ],
-      TR: [
-        {
-          queryName: 'TRT Radyo 3',
-          fallback: {
-            stationuuid: 'featured-tr-trt-radyo-3',
-            name: 'TRT Radyo 3',
-            streamUrl: 'https://rd-trtradyo3.medya.trt.com.tr/master.m3u8',
-            favicon: '',
-            countrycode: 'TR',
-            codec: 'AAC',
-            bitrate: 128,
-            tags: 'public radio,classical,jazz,world music'
-          }
-        }
-      ],
-      FR: [
-        {
-          queryName: 'France Culture',
-          fallback: {
-            stationuuid: 'featured-fr-france-culture',
-            name: 'France Culture',
-            streamUrl: 'https://icecast.radiofrance.fr/franceculture-hifi.aac',
-            favicon: '',
-            countrycode: 'FR',
-            codec: 'AAC',
-            bitrate: 192,
-            tags: 'public radio,culture,news,radio france'
-          }
-        },
-        {
-          queryName: 'France Musique',
-          fallback: {
-            stationuuid: 'featured-fr-france-musique',
-            name: 'France Musique',
-            streamUrl: 'https://icecast.radiofrance.fr/francemusique-hifi.aac',
-            favicon: '',
-            countrycode: 'FR',
-            codec: 'AAC',
-            bitrate: 192,
-            tags: 'public radio,classical,jazz,radio france'
-          }
-        }
-      ]
-    };
-
     const RADIO_BROWSER_MIRRORS = [
       'https://de1.api.radio-browser.info',
       'https://at1.api.radio-browser.info',
       'https://nl1.api.radio-browser.info'
     ];
 
-    // Non-commercial detection rules (public, community, university, free/independent radio)
-    const NON_COMMERCIAL_KEYWORDS = [
+    // Signals used to detect commercial-free stations (placed first & colored blue)
+    const COMMERCIAL_FREE_SIGNALS = [
       'public radio', 'non-commercial', 'non commercial', 'noncommercial',
       'community', 'university', 'college', 'campus', 'student', 'educational',
-      'free radio', 'independent', 'associative', 'associative radio', 'libre',
+      'free radio', 'independent', 'associative', 'libre', 'ad-free', 'ad free',
+      'no ads', 'commercial-free', 'commercial free', 'listener supported',
       'bürgerfunk', 'freies radio', 'öffentlich-rechtlich', 'openbaar',
       'pubblica', 'pública', 'kamu', 'üniversite', 'açık radyo', 'acik radyo',
       'npr', 'bbc', 'radio france', 'france inter', 'france culture', 'france musique',
       'fip', 'mouv', 'france info', 'ard', 'deutschlandfunk', 'dlf', 'wdr', 'ndr',
-      'br ', 'br24', 'swr', 'hr-', 'hr1', 'hr2', 'hr3', 'hr4', 'mdr', 'rbb', 'sr ',
+      'br ', 'br24', 'swr', 'hr1', 'hr2', 'hr3', 'hr4', 'mdr', 'rbb', 'sr ',
       'rai ', 'rai radio', 'rtbf', 'vrt', 'klara', 'canvas', 'musiq3',
       'srf', 'rts ', 'rsi ', 'rtr ', 'swiss classic', 'swiss jazz', 'swiss pop',
       'rtp', 'antena 1', 'antena 2', 'antena 3', 'rne', 'radio nacional', 'radio clásica',
       'radio 100,7', '100,7', 'opus 100', 'ara', 'trt', 'pbs', 'pacifica',
-      'wnyc', 'kexp', 'kcrw', 'wbez', 'kqed'
+      'wnyc', 'kexp', 'kcrw', 'wbez', 'kqed', 'cbc', 'abc classic', 'abc news',
+      'triple j', 'rnz', 'nhk', 'kbs', 'dr p1', 'dr p2', 'dr p3', 'nrk', 'sr p1', 'sr p2', 'yle'
     ];
 
-    const COMMERCIAL_EXCLUSION_KEYWORDS = [
-      'commercial', 'top 40', 'top40', 'hit music', 'hits', 'nrj', 'nostalgie',
+    const COMMERCIAL_OVERRIDES = [
+      'commercial', 'top 40', 'top40', 'hit music', 'nrj', 'nostalgie',
       'fun radio', 'skyrock', 'rtl2', 'virgin radio', 'europe 1', 'rmc', 'cherie fm',
       'antenne bayern', 'ffh', 'bigfm', 'energy', 'kiss fm', 'capital fm', 'heart ',
-      'classic fm', 'smooth radio', 'lbc', 'iheart', 'audacy', 'cumulus',
+      'classic fm', 'smooth radio', 'lbc', 'talksport', 'iheart', 'audacy', 'cumulus',
       'power fm', 'power turk', 'powertürk', 'kral', 'metro fm', 'joy fm', 'joyturk',
       'super fm', 'süper fm', 'best fm', 'show radyo', 'alem fm', 'radyo fenomen',
       'number one', 'number1', 'pal fm', 'virgin radyo', 'radyo d', 'cnn türk', 'habertürk'
     ];
 
-    // Global exclusions: Sports & Arabic stations across all countries
-    const SPORTS_AND_ARABIC_EXCLUSIONS = [
-      // Sports
-      'sport', 'sports', 'spor', 'esport', 'football', 'futbol', 'soccer',
-      'basketball', 'basketbol', 'baseball', 'hockey', 'cricket', 'rugby',
-      'tennis', 'golf', 'motorsport', 'formula 1', 'f1 ', 'nascar',
-      'talksport', 'bbc radio 5', '5 live', '5live', 'radio 5', 'r5l',
-      'espn', 'fox sports', 'cbs sports', 'nbc sports', 'sky sports',
-      'bein', 'eurosport', 'trt spor', 'ntv spor', 'a spor', 'aspor',
-      'radyo spor', 'lig radyo', 'marca', 'onda cero deporte', 'rmc sport',
-      'infosport', 'sportschau', 'sport1',
-      // Arabic
-      'arabic', 'arab', 'arabi', 'arabia', 'arabian', 'arap', 'arapça', 'arapca',
-      'trt arabi', 'trt el-arabiya', 'el arabiya', 'al arabiya', 'al jazeera', 'aljazeera',
-      'monte carlo doualiya', 'mcd ', 'beur fm', 'radio orient', 'france maghreb',
-      'maghreb', 'orient', 'algerie', 'algérie', 'maroc', 'tunisie', 'tunis',
-      'egypt', 'misr', 'lebanon', 'liban', 'syria', 'iraq', 'palestine', 'qatar',
-      'saudi', 'dubai', 'emirates', 'khaleeji', 'tarab', 'nawa', 'sawa', 'radio sawa',
-      'bbc arabic', 'france 24 arabic', 'dw arabic', 'arabesk',
-      // Arabic script Unicode range detector handled separately below
-    ];
-
-    // Türkiye-specific exclusions (Kurdish & Islamic/religious broadcasts)
-    const TR_EXCLUDED_KEYWORDS = [
-      // Kurdish terms & broadcasters
-      'kurd', 'kürt', 'kurt', 'kurdi', 'kurdî', 'kurdish', 'kurdistan', 'kürdistan',
-      'kırmanci', 'kirmanci', 'kurmanci', 'kurmancî', 'zaza', 'zazaki', 'zazakî',
-      'sorani', 'soranî', 'amed', 'botan', 'serhat', 'roj', 'rojava', 'jin', 'pel',
-      'dengê', 'denge', 'radyo deng', 'stran', 'govend', 'helbest', 'hewler', 'duhoki',
-      'rudaw', 'rûdaw', 'waartv', 'k24', 'kurdsat', 'mezopotamya', 'mesopotamia',
-      'özerk', 'demokratik', 'halkların',
-      // Islamic / Religious terms & broadcasters
-      'islam', 'islami', 'islamic', 'müslüman', 'muslim', 'kuran', 'kur\'an', 'quran',
-      'ilahi', 'ilahiler', 'ezan', 'diyanet', 'risalet', 'lalegül', 'lalegul',
-      'semerkand', 'erkam', 'akabe', 'akradyo', 'ak radyo', 'dost fm', 'moral fm',
-      'burç fm', 'burc fm', 'samanyolu', 'mehtap', 'hilal', 'vav radyo', 'vav',
-      'medine', 'mekke', 'tasavvuf', 'zikir', 'sohbet', 'vaaz', 'tefsir', 'hadis',
-      'sünnet', 'sunnet', 'cami', 'din', 'dini', 'dinî', 'ummah', 'ümmet', 'ihlas',
-      'tgrt', 'rıhle', 'rihle', 'furkan', 'tevhid', 'ehli sünnet', 'nakşi', 'menzil'
-    ];
-
-    const ARABIC_SCRIPT_REGEX = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
-
-    function isNonCommercialStation(st) {
+    function isCommercialFree(st) {
       const name = (st.name || '').toLowerCase();
       const tags = (st.tags || '').toLowerCase();
       const url = (st.streamUrl || st.url_resolved || st.url || '').toLowerCase();
       const combined = `${name} ${tags} ${url}`;
 
-      for (const bad of COMMERCIAL_EXCLUSION_KEYWORDS) {
-        if (combined.includes(bad)) return false;
+      for (const comm of COMMERCIAL_OVERRIDES) {
+        if (combined.includes(comm)) return false;
       }
-
-      return NON_COMMERCIAL_KEYWORDS.some(good => combined.includes(good));
+      return COMMERCIAL_FREE_SIGNALS.some(sig => combined.includes(sig));
     }
 
-    function isStationPermitted(st) {
-      const code = (st.countrycode || '').toUpperCase();
-      if (!ALLOWED_COUNTRY_CODES.has(code)) return false;
-
-      const rawName = st.name || '';
-      const rawTags = st.tags || '';
-      const lang = (st.language || '').toLowerCase();
-
-      // Block Arabic script in title or tags
-      if (ARABIC_SCRIPT_REGEX.test(rawName) || ARABIC_SCRIPT_REGEX.test(rawTags)) {
-        return false;
-      }
-
-      const name = rawName.toLocaleLowerCase('tr-TR');
-      const tags = rawTags.toLocaleLowerCase('tr-TR');
-      const url = (st.streamUrl || st.url_resolved || st.url || '').toLowerCase();
-      const combined = `${name} ${tags} ${lang} ${url}`;
-
-      // Block all sports and Arabic channels globally
-      for (const term of SPORTS_AND_ARABIC_EXCLUSIONS) {
-        if (combined.includes(term)) return false;
-      }
-
-      // Türkiye-specific exclusions
-      if (code === 'TR') {
-        for (const term of TR_EXCLUDED_KEYWORDS) {
-          if (combined.includes(term)) return false;
-        }
-      }
-
-      return true;
-    }
-
-    // Cookie Storage Constants (chunked to respect ~4096 byte browser cookie limit)
+    // Cookie Storage Constants
     const COOKIE_PREFIX = 'afl_radyo_favs_';
     const COOKIE_META_NAME = 'afl_radyo_favs_chunks';
     const COOKIE_CHUNK_SIZE = 3200;
-    const COOKIE_MAX_AGE = 31536000; // 1 year
+    const COOKIE_MAX_AGE = 31536000;
 
     // DOM References
     const audio = document.getElementById('audioPlayer');
     const liveDot = document.getElementById('liveDot');
-    const eqBars = document.getElementById('eqBars');
     const npLogo = document.getElementById('npLogo');
     const npTitle = document.getElementById('npTitle');
     const npCountry = document.getElementById('npCountry');
     const npCodecBadge = document.getElementById('npCodecBadge');
-    const nowPlayingDetails = document.getElementById('nowPlayingDetails');
-    const apiStatus = document.getElementById('apiStatus');
     const mainViewport = document.getElementById('mainViewport');
     const searchInput = document.getElementById('searchInput');
 
@@ -1272,6 +934,7 @@
     const toastMessage = document.getElementById('toastMessage');
 
     // App State
+    let allCountries = [];
     let currentView = 'flags'; // 'flags' | 'country' | 'favorites' | 'search'
     let selectedCountry = null;
     let stations = [];
@@ -1280,6 +943,19 @@
     let toastTimeout = null;
     let searchDebounce = null;
     let activeMirrorIndex = 0;
+
+    const regionDisplayNames = (typeof Intl !== 'undefined' && Intl.DisplayNames)
+      ? new Intl.DisplayNames(['en'], { type: 'region' })
+      : null;
+
+    function codeToFlagEmoji(code) {
+      if (!code || code.length !== 2) return '🌐';
+      const offset = 127397;
+      return String.fromCodePoint(
+        code.toUpperCase().charCodeAt(0) + offset,
+        code.toUpperCase().charCodeAt(1) + offset
+      );
+    }
 
     function getFlagUrl(code) {
       return `https://flagcdn.com/w160/${code.toLowerCase()}.png`;
@@ -1297,11 +973,11 @@
       toastMessage.textContent = msg;
       toastMessage.classList.add('show');
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toastMessage.classList.remove('show'), 2000);
+      toastTimeout = setTimeout(() => toastMessage.classList.remove('show'), 1800);
     }
 
     /* =========================================================
-       COOKIE STORAGE ENGINE (Chunked JSON in document.cookie)
+       COOKIE STORAGE ENGINE
        ========================================================= */
     function setRawCookie(name, value, maxAgeSeconds) {
       const secureFlag = location.protocol === 'https:' ? '; Secure' : '';
@@ -1336,7 +1012,7 @@
     function expandStation(c) {
       return {
         stationuuid: c.u || c.stationuuid,
-        name: c.n || c.name || 'Unknown Radio',
+        name: c.n || c.name || 'Radio',
         streamUrl: c.s || c.streamUrl || c.url_resolved || c.url || '',
         favicon: c.f || c.favicon || '',
         countrycode: c.c || c.countrycode || '',
@@ -1360,11 +1036,8 @@
         const jsonStr = decodeURIComponent(encodedCombined);
         const parsed = JSON.parse(jsonStr);
         if (!Array.isArray(parsed)) return [];
-        return parsed
-          .map(expandStation)
-          .filter(s => s.stationuuid && s.streamUrl.startsWith('https://') && isStationPermitted(s));
-      } catch (err) {
-        console.warn('Cookie read error:', err);
+        return parsed.map(expandStation).filter(s => s.stationuuid && s.streamUrl.startsWith('https://'));
+      } catch {
         return [];
       }
     }
@@ -1389,9 +1062,8 @@
         });
         setRawCookie(COOKIE_META_NAME, String(chunks.length), COOKIE_MAX_AGE);
         updateFavCountUI();
-      } catch (err) {
-        console.warn('Cookie write error:', err);
-        showToast('Could not save cookie (storage limit reached)');
+      } catch {
+        showToast('Cookie limit reached');
       }
     }
 
@@ -1411,16 +1083,16 @@
       const idx = favs.findIndex(item => item.stationuuid === st.stationuuid);
       if (idx !== -1) {
         favs.splice(idx, 1);
-        showToast(`Removed ${st.name.trim()} from cookie favorites`);
+        showToast(`Removed ${st.name.trim()}`);
       } else {
         favs.unshift(st);
-        showToast(`Saved ${st.name.trim()} to cookie favorites`);
+        showToast(`Saved ${st.name.trim()}`);
       }
       saveFavoritesToCookies(favs);
       updateFavButtonState();
 
       if (currentView === 'favorites') {
-        stations = getFavoritesFromCookies();
+        stations = sortStationsByCommercialFree(getFavoritesFromCookies());
         renderStationsView();
       } else if (currentView === 'country' || currentView === 'search') {
         document.querySelectorAll('.station-card').forEach(card => {
@@ -1437,21 +1109,21 @@
 
     function updateFavButtonState() {
       if (!activeStation) {
-        favToggleBtn.textContent = '☆ Save';
+        favToggleBtn.textContent = '☆';
         favToggleBtn.classList.remove('btn-gold');
         return;
       }
       if (isFavorite(activeStation.stationuuid)) {
-        favToggleBtn.textContent = '★ Saved';
+        favToggleBtn.textContent = '★';
         favToggleBtn.classList.add('btn-gold');
       } else {
-        favToggleBtn.textContent = '☆ Save';
+        favToggleBtn.textContent = '☆';
         favToggleBtn.classList.remove('btn-gold');
       }
     }
 
     /* =========================================================
-       BACKUP & RESTORE (JSON File & Base64 Transfer Code)
+       BACKUP & RESTORE
        ========================================================= */
     function encodeBackupPayload(favList) {
       const payload = {
@@ -1469,7 +1141,7 @@
 
     function decodeBackupPayload(rawText) {
       const trimmed = rawText.trim();
-      if (!trimmed) throw new Error('Empty backup input');
+      if (!trimmed) throw new Error('Empty backup');
 
       let parsedObj;
       if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
@@ -1485,15 +1157,13 @@
       }
 
       const rawArray = Array.isArray(parsedObj) ? parsedObj : parsedObj.stations;
-      if (!Array.isArray(rawArray)) throw new Error('Invalid backup format');
+      if (!Array.isArray(rawArray)) throw new Error('Invalid format');
 
       const validStations = rawArray
         .map(expandStation)
-        .filter(s => s.stationuuid && s.name && s.streamUrl.startsWith('https://') && isStationPermitted(s));
+        .filter(s => s.stationuuid && s.name && s.streamUrl.startsWith('https://'));
 
-      if (validStations.length === 0) {
-        throw new Error('No valid HTTPS stations found in backup');
-      }
+      if (validStations.length === 0) throw new Error('No valid stations found');
       return validStations;
     }
 
@@ -1527,18 +1197,18 @@
         saveFavoritesToCookies(finalList);
         updateFavButtonState();
         exportCodeBox.value = encodeBackupPayload(finalList);
-        showToast(`Restored ${finalList.length} favorite stations to cookies!`);
+        showToast(`Restored ${finalList.length} stations`);
 
         if (currentView === 'favorites') {
           openFavoritesView();
         }
       } catch (err) {
-        showToast(`Restore failed: ${err.message}`);
+        showToast(err.message);
       }
     }
 
     /* =========================================================
-       RADIO BROWSER API CLIENT (Non-Commercial + No Sports/Arabic)
+       RADIO BROWSER API CLIENT
        ========================================================= */
     async function fetchRawRadioBrowser(path) {
       for (let attempt = 0; attempt < RADIO_BROWSER_MIRRORS.length; attempt++) {
@@ -1558,35 +1228,77 @@
           console.warn(`Mirror ${baseUrl} failed:`, err);
         }
       }
-      throw new Error('All Radio Browser mirrors unreachable');
+      throw new Error('Radio Browser unreachable');
     }
 
-    function filterAndDeduplicateStations(rawList, seenNames = new Set()) {
-      const output = [];
+    function sortStationsByCommercialFree(list) {
+      const nonComm = [];
+      const comm = [];
+      for (const st of list) {
+        const flag = isCommercialFree(st);
+        st._isNonComm = flag;
+        if (flag) {
+          nonComm.push(st);
+        } else {
+          comm.push(st);
+        }
+      }
+      return [...nonComm, ...comm];
+    }
+
+    function processStations(rawList) {
+      const seenNames = new Set();
+      const valid = [];
       for (const st of rawList) {
         const url = (st.url_resolved || st.url || st.streamUrl || '').trim();
         if (!url.startsWith('https://')) continue;
         st.streamUrl = url;
 
-        if (!isStationPermitted(st)) continue;
-        if (!isNonCommercialStation(st)) continue;
-
         const normName = (st.name || '').trim().toLowerCase();
         if (!normName || seenNames.has(normName)) continue;
         seenNames.add(normName);
-        output.push(st);
+        valid.push(st);
       }
-      return output;
-    }
-
-    async function fetchFromRadioBrowser(path) {
-      const data = await fetchRawRadioBrowser(path);
-      return filterAndDeduplicateStations(data);
+      return sortStationsByCommercialFree(valid);
     }
 
     /* =========================================================
-       VIEW RENDERERS (Country Flags Grid vs Stations List)
+       LOAD ALL COUNTRIES & RENDER VIEWS
        ========================================================= */
+    async function loadAllCountries() {
+      mainViewport.innerHTML = `<div class="empty-state">Loading...</div>`;
+      try {
+        const rawCountries = await fetchRawRadioBrowser('/json/countries');
+        const map = new Map();
+
+        for (const item of rawCountries) {
+          const code = (item.iso_3166_1 || '').trim().toUpperCase();
+          if (!/^[A-Z]{2}$/.test(code) || !item.stationcount || item.stationcount <= 0) continue;
+
+          if (!map.has(code)) {
+            let localizedName = '';
+            try {
+              localizedName = regionDisplayNames ? regionDisplayNames.of(code) : '';
+            } catch {}
+            const displayName = localizedName || item.name || code;
+            map.set(code, {
+              code,
+              name: displayName,
+              emoji: codeToFlagEmoji(code),
+              stationcount: item.stationcount
+            });
+          } else {
+            map.get(code).stationcount += item.stationcount;
+          }
+        }
+
+        allCountries = Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+        renderFlagsView();
+      } catch {
+        mainViewport.innerHTML = `<div class="empty-state">Could not load countries.</div>`;
+      }
+    }
+
     function updateNavPills() {
       navFlagsBtn.classList.toggle('active', currentView === 'flags');
       navFavsBtn.classList.toggle('fav-active', currentView === 'favorites');
@@ -1598,7 +1310,7 @@
       } else if (currentView === 'search') {
         navStationsBtn.style.display = 'inline-flex';
         navStationsBtn.classList.add('active');
-        navStationsBtn.textContent = '🔍 Search Results';
+        navStationsBtn.textContent = '🔍';
       } else {
         navStationsBtn.style.display = 'none';
       }
@@ -1609,20 +1321,17 @@
       updateNavPills();
 
       const term = filterText.trim().toLowerCase();
-      const filtered = ALLOWED_COUNTRIES.filter(c =>
+      const filtered = allCountries.filter(c =>
         !term ||
         c.name.toLowerCase().includes(term) ||
         c.code.toLowerCase().includes(term)
       );
 
-      apiStatus.textContent = `${filtered.length} / ${ALLOWED_COUNTRIES.length} Countries`;
-
       if (filtered.length === 0) {
         mainViewport.innerHTML = `
           <div class="empty-state">
-            <div>No country matches "${filterText}".</div>
-            <button class="action-btn btn-accent" style="max-width:260px; flex:none;" id="globalSearchTriggerBtn">
-              🔍 Search "${filterText}" in Non-Commercial Stations
+            <button class="action-btn btn-accent" style="max-width:220px; flex:none;" id="globalSearchTriggerBtn">
+              🔍 "${filterText}"
             </button>
           </div>
         `;
@@ -1637,28 +1346,21 @@
         return `
           <div class="country-card ${isSelected ? 'selected' : ''}" data-code="${c.code}">
             <div class="flag-frame">
-              <img src="${getFlagUrl(c.code)}" alt="${c.name} flag" loading="lazy"
+              <img src="${getFlagUrl(c.code)}" alt="" loading="lazy"
                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
               <span class="flag-emoji-fallback" style="display:none;">${c.emoji}</span>
             </div>
             <div class="country-name">${c.name}</div>
-            <div class="country-code-tag">${c.code}</div>
           </div>
         `;
       }).join('');
 
-      mainViewport.innerHTML = `
-        <div class="oecd-header">
-          <div class="oecd-title">Select a Country (Non-Commercial Radios Only)</div>
-          <div class="oecd-subtitle">Tap any flag to load public, community & university HTTPS radio stations</div>
-        </div>
-        <div class="oecd-grid">${cardsHtml}</div>
-      `;
+      mainViewport.innerHTML = `<div class="flags-grid">${cardsHtml}</div>`;
 
       mainViewport.querySelectorAll('.country-card').forEach(card => {
         card.addEventListener('click', () => {
           const code = card.getAttribute('data-code');
-          const countryObj = ALLOWED_COUNTRIES.find(item => item.code === code);
+          const countryObj = allCountries.find(item => item.code === code);
           if (countryObj) {
             searchInput.value = '';
             loadStationsForCountry(countryObj);
@@ -1672,46 +1374,15 @@
       currentView = 'country';
       updateNavPills();
 
-      mainViewport.innerHTML = `<div class="empty-state">Loading non-commercial HTTPS streams for ${countryObj.name} (${countryObj.code})...</div>`;
-      apiStatus.textContent = `Loading ${countryObj.code}...`;
+      mainViewport.innerHTML = `<div class="empty-state">Loading...</div>`;
 
       try {
-        const featuredSpecs = FEATURED_STATIONS_BY_COUNTRY[countryObj.code] || [];
-        const featuredRequests = featuredSpecs.map(spec =>
-          fetchRawRadioBrowser(`/json/stations/search?countrycode=${encodeURIComponent(countryObj.code)}&name=${encodeURIComponent(spec.queryName)}&hidebroken=true&order=votes&reverse=true&limit=10`)
-            .catch(() => [])
-        );
-
-        const mainRequest = fetchRawRadioBrowser(`/json/stations/search?countrycode=${encodeURIComponent(countryObj.code)}&hidebroken=true&order=votes&reverse=true&limit=250`);
-
-        const [mainRaw, ...featuredRawGroups] = await Promise.all([mainRequest, ...featuredRequests]);
-
-        const seenNames = new Set();
-        const combinedList = [];
-
-        // 1. Place requested flagship stations first (API match or verified fallback)
-        featuredSpecs.forEach((spec, idx) => {
-          const apiMatches = filterAndDeduplicateStations(featuredRawGroups[idx] || [], seenNames);
-          if (apiMatches.length > 0) {
-            combinedList.push(apiMatches[0]);
-          } else if (spec.fallback) {
-            const normFallback = spec.fallback.name.trim().toLowerCase();
-            if (!seenNames.has(normFallback)) {
-              seenNames.add(normFallback);
-              combinedList.push({ ...spec.fallback });
-            }
-          }
-        });
-
-        // 2. Append remaining non-commercial stations for that country
-        const remaining = filterAndDeduplicateStations(mainRaw, seenNames);
-        stations = [...combinedList, ...remaining];
-
-        apiStatus.textContent = `${stations.length} Non-Commercial (${countryObj.code})`;
+        const query = `/json/stations/search?countrycode=${encodeURIComponent(countryObj.code)}&hidebroken=true&order=votes&reverse=true&limit=250`;
+        const raw = await fetchRawRadioBrowser(query);
+        stations = processStations(raw);
         renderStationsView();
-      } catch (err) {
-        mainViewport.innerHTML = `<div class="empty-state">Could not reach Radio Browser API. Check connection or try again.</div>`;
-        apiStatus.textContent = 'API Error';
+      } catch {
+        mainViewport.innerHTML = `<div class="empty-state">Connection error.</div>`;
       }
     }
 
@@ -1724,40 +1395,28 @@
       currentView = 'search';
       updateNavPills();
 
-      mainViewport.innerHTML = `<div class="empty-state">Searching non-commercial stations for "${clean}"...</div>`;
-      apiStatus.textContent = 'Searching...';
+      mainViewport.innerHTML = `<div class="empty-state">Searching...</div>`;
 
       try {
         const query = `/json/stations/search?name=${encodeURIComponent(clean)}&hidebroken=true&order=votes&reverse=true&limit=250`;
-        stations = await fetchFromRadioBrowser(query);
-        apiStatus.textContent = `${stations.length} Non-Commercial Results`;
+        const raw = await fetchRawRadioBrowser(query);
+        stations = processStations(raw);
         renderStationsView();
-      } catch (err) {
-        mainViewport.innerHTML = `<div class="empty-state">Search failed. Please try again.</div>`;
-        apiStatus.textContent = 'Search Error';
+      } catch {
+        mainViewport.innerHTML = `<div class="empty-state">Search error.</div>`;
       }
     }
 
     function openFavoritesView() {
       currentView = 'favorites';
       updateNavPills();
-      stations = getFavoritesFromCookies();
-      apiStatus.textContent = `${stations.length} Cookie Favorites`;
+      stations = sortStationsByCommercialFree(getFavoritesFromCookies());
       renderStationsView();
     }
 
     function renderStationsView() {
       if (!stations || stations.length === 0) {
-        const emptyMsg = currentView === 'favorites'
-          ? 'No favorite stations saved in your cookies yet. Tap ☆ on any station or restore a backup.'
-          : 'No non-commercial HTTPS stations found for this selection.';
-        mainViewport.innerHTML = `
-          <div class="empty-state">
-            <div>${emptyMsg}</div>
-            <button class="action-btn btn-accent" style="max-width:200px; flex:none;" id="backToFlagsEmptyBtn">🌐 Browse Countries</button>
-          </div>
-        `;
-        document.getElementById('backToFlagsEmptyBtn').addEventListener('click', () => renderFlagsView());
+        mainViewport.innerHTML = `<div class="empty-state">No stations found.</div>`;
         return;
       }
 
@@ -1768,15 +1427,14 @@
         const card = document.createElement('div');
         const isCurrent = activeStation && activeStation.stationuuid === st.stationuuid;
         const fav = isFavorite(st.stationuuid);
+        const nonComm = typeof st._isNonComm === 'boolean' ? st._isNonComm : isCommercialFree(st);
 
-        card.className = `station-card ${isCurrent ? 'active' : ''}`;
+        card.className = `station-card ${nonComm ? 'is-noncomm' : 'is-comm'} ${isCurrent ? 'active' : ''}`;
         card.setAttribute('data-uuid', st.stationuuid);
 
         const fallback = generateFallbackLogo(st.name);
         const favicon = (st.favicon && st.favicon.startsWith('https://')) ? st.favicon : fallback;
-        const codecLabel = (st.codec || 'AUDIO').toUpperCase();
-        const bitrateLabel = st.bitrate ? `${st.bitrate}k` : '';
-        const tags = (st.tags || '').split(',').slice(0, 2).filter(Boolean).join(' • ') || st.countrycode || 'Non-Commercial Radio';
+        const tags = (st.tags || '').split(',').slice(0, 2).filter(Boolean).join(' • ') || st.countrycode || '';
 
         card.innerHTML = `
           <div class="st-logo-wrap">
@@ -1784,10 +1442,9 @@
           </div>
           <div class="st-info">
             <div class="st-name">${st.name.trim()}</div>
-            <div class="st-sub">${st.countrycode ? '[' + st.countrycode + '] ' : ''}${tags}</div>
+            <div class="st-sub">${st.countrycode ? st.countrycode + (tags ? ' • ' : '') : ''}${tags}</div>
           </div>
-          <div class="st-badge">${codecLabel} ${bitrateLabel}</div>
-          <button class="card-fav-btn ${fav ? 'is-fav' : ''}" title="${fav ? 'Remove Favorite' : 'Save to Cookie Favorites'}">${fav ? '★' : '☆'}</button>
+          <button class="card-fav-btn ${fav ? 'is-fav' : ''}">${fav ? '★' : '☆'}</button>
         `;
 
         card.addEventListener('click', (e) => {
@@ -1807,21 +1464,19 @@
     }
 
     /* =========================================================
-       AUDIO & HLS STREAM PLAYBACK
+       AUDIO & HLS PLAYBACK
        ========================================================= */
     function updatePlayingVisuals(state) {
       liveDot.classList.remove('buffering', 'paused');
-      eqBars.classList.remove('playing');
 
       if (state === 'playing') {
-        eqBars.classList.add('playing');
-        playPauseBtn.innerHTML = '⏸ Pause <kbd>Space</kbd>';
+        playPauseBtn.textContent = '⏸';
       } else if (state === 'buffering') {
         liveDot.classList.add('buffering');
-        playPauseBtn.innerHTML = '⏳ Loading...';
+        playPauseBtn.textContent = '⏳';
       } else {
         liveDot.classList.add('paused');
-        playPauseBtn.innerHTML = '⏯ Play <kbd>Space</kbd>';
+        playPauseBtn.textContent = '⏯';
       }
     }
 
@@ -1837,7 +1492,7 @@
       npLogo.onerror = () => { npLogo.src = fallback; };
       npLogo.src = (st.favicon && st.favicon.startsWith('https://')) ? st.favicon : fallback;
       npTitle.textContent = st.name.trim();
-      npCountry.textContent = `${st.countrycode || ''} ${st.bitrate ? '• ' + st.bitrate + ' kbps' : ''}`;
+      npCountry.textContent = `${st.countrycode || ''} ${st.bitrate ? '• ' + st.bitrate + 'k' : ''}`;
 
       if (st.codec) {
         npCodecBadge.textContent = st.codec.toUpperCase();
@@ -1846,7 +1501,6 @@
         npCodecBadge.classList.remove('active');
       }
 
-      nowPlayingDetails.textContent = `${st.name.trim()} — ${st.tags || st.country || 'Non-Commercial HTTPS Stream'}`;
       updateFavButtonState();
       updatePlayingVisuals('buffering');
 
@@ -1854,9 +1508,7 @@
         el.classList.toggle('active', el.getAttribute('data-uuid') === st.stationuuid);
       });
 
-      if (!String(st.stationuuid).startsWith('featured-')) {
-        fetch(`${RADIO_BROWSER_MIRRORS[activeMirrorIndex]}/json/url/${st.stationuuid}`).catch(() => {});
-      }
+      fetch(`${RADIO_BROWSER_MIRRORS[activeMirrorIndex]}/json/url/${st.stationuuid}`).catch(() => {});
 
       const streamUrl = st.streamUrl || st.url_resolved || st.url;
       const isHls = streamUrl.includes('.m3u8') || (st.hls === 1);
@@ -1887,7 +1539,7 @@
 
     function browseStation(delta) {
       if (!stations.length) {
-        const favs = getFavoritesFromCookies();
+        const favs = sortStationsByCommercialFree(getFavoritesFromCookies());
         if (favs.length > 0) {
           stations = favs;
           playStation(0);
@@ -1917,7 +1569,7 @@
 
     function updateVolumeDisplay() {
       if (audio.muted) {
-        volPercent.textContent = 'MUTED';
+        volPercent.textContent = 'MUTE';
         volDisplay.classList.add('muted');
       } else {
         volPercent.textContent = `${Math.round(audio.volume * 100)}%`;
@@ -1930,24 +1582,22 @@
       const target = Math.min(1, Math.max(0, audio.volume + delta));
       audio.volume = Number(target.toFixed(2));
       updateVolumeDisplay();
-      showToast(`Volume: ${Math.round(audio.volume * 100)}%`);
     }
 
     function toggleMute() {
       audio.muted = !audio.muted;
       updateVolumeDisplay();
-      showToast(audio.muted ? 'Muted' : `Volume: ${Math.round(audio.volume * 100)}%`);
     }
 
     /* =========================================================
-       EVENT LISTENERS & KEYBOARD SHORTCUTS
+       EVENT LISTENERS
        ========================================================= */
     audio.addEventListener('playing', () => updatePlayingVisuals('playing'));
     audio.addEventListener('waiting', () => updatePlayingVisuals('buffering'));
     audio.addEventListener('pause', () => updatePlayingVisuals('paused'));
     audio.addEventListener('error', () => {
       if (activeStation) {
-        showToast(`Stream unavailable: ${activeStation.name.trim()}`);
+        showToast(`Unavailable: ${activeStation.name.trim()}`);
         updatePlayingVisuals('paused');
       }
     });
@@ -1970,7 +1620,7 @@
     downloadJsonBtn.addEventListener('click', () => {
       const favs = getFavoritesFromCookies();
       if (!favs.length) {
-        showToast('No favorites to export yet');
+        showToast('No favorites');
         return;
       }
       const payload = {
@@ -1982,28 +1632,23 @@
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const dateStamp = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `afl-radyo-favorites-${dateStamp}.json`;
+      a.download = `afl-radyo-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showToast('Downloaded JSON backup file');
     });
 
     copyCodeBtn.addEventListener('click', async () => {
-      if (!exportCodeBox.value) {
-        showToast('No favorites to copy');
-        return;
-      }
+      if (!exportCodeBox.value) return;
       try {
         await navigator.clipboard.writeText(exportCodeBox.value);
-        showToast('Backup code copied to clipboard!');
+        showToast('Copied');
       } catch {
         exportCodeBox.select();
         document.execCommand('copy');
-        showToast('Backup code copied!');
+        showToast('Copied');
       }
     });
 
@@ -2015,7 +1660,6 @@
       const reader = new FileReader();
       reader.onload = () => {
         importCodeBox.value = reader.result;
-        showToast('Loaded file — choose Merge or Replace');
       };
       reader.readAsText(file);
       importFileInput.value = '';
@@ -2127,7 +1771,7 @@
     // Bootstrap
     updateVolumeDisplay();
     updateFavCountUI();
-    renderFlagsView();
+    loadAllCountries();
   </script>
 </body>
 </html>
